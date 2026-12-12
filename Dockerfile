@@ -3,7 +3,7 @@
 # Built on php:apache (not the wordpress image) so there is no VOLUME: nothing is kept on a node.
 FROM php:8.3-apache
 ADD --chmod=0755 https://github.com/mlocati/docker-php-extension-installer/releases/latest/download/install-php-extensions /usr/local/bin/
-RUN install-php-extensions mysqli gd intl zip exif opcache bcmath \
+RUN install-php-extensions mysqli bcmath exif zip \
  && apt-get update && apt-get install -y --no-install-recommends less default-mysql-client unzip curl \
  && rm -rf /var/lib/apt/lists/* \
  && curl -fsSL -o /usr/local/bin/wp https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar \
